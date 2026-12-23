@@ -27,9 +27,9 @@ export function injectFilterBar() {
     return;
   }
 
-  // BC5: inject into the native filter nav so dropdowns flow as flex siblings.
-  const nativeFilterNav = document.querySelector('nav.filter[aria-label="Card filters"]');
-  log('Looking for nav.filter[aria-label="Card filters"] (BC5):', nativeFilterNav ? 'FOUND' : 'NOT FOUND');
+  // Inject into the native filter row so dropdowns flow as flex siblings.
+  const nativeFilterNav = document.querySelector('.perma-header .filter, nav.filter[aria-label="Card filters"]');
+  log('Looking for native filter row:', nativeFilterNav ? 'FOUND' : 'NOT FOUND');
 
   // BC4 / fallback chain
   let headerArea = nativeFilterNav

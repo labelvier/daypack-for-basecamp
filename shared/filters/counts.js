@@ -8,9 +8,6 @@ import { CARD_WRAP_SELECTOR, COLLAPSED_COLUMN_SELECTOR } from '../constants.js';
 // Column counter updates
 // ──────────────────────────────────────────────
 
-/** Stores the original (unfiltered) card count per column counter element ID. */
-export const originalCounts = new Map();
-
 /** Returns true if any filter dropdown has a non-__all__ value. */
 export function isActivelyFiltering() {
   const a = document.getElementById('bkf-assignee')?.dataset.value;
@@ -24,19 +21,17 @@ export function isActivelyFiltering() {
 }
 
 /**
- * Update column header counts to show (visible/total) while filtering,
+ * Update column header counts to show visible/total while filtering,
  * or restore the original count when no filter is active.
+ * Basecamp renders the count as a <span> next to its own hidden match-count
+ * <span> and adds the parentheses in CSS, so only the count's text is changed.
  */
 export function updateColumnCounts() {
   const isFiltering = isActivelyFiltering();
 
   document.querySelectorAll('.kanban-column__cards-number').forEach((countEl) => {
-    if (!originalCounts.has(countEl.id)) {
-      const origMatch = countEl.textContent.match(/\((\d+)\)/);
-      if (origMatch) {
-        originalCounts.set(countEl.id, parseInt(origMatch[1], 10));
-      }
-    }
+    const totalEl = countEl.querySelector('span:not([data-kanban-column-target])');
+    if (!totalEl) return;
 
     const column = countEl.closest('.kanban-column') || countEl.closest('.kanban-triage');
     if (!column) return;
@@ -49,10 +44,13 @@ export function updateColumnCounts() {
     ).length;
 
     if (isFiltering) {
-      countEl.textContent = `(${visibleCount}/${totalCount})`;
-    } else {
-      const orig = originalCounts.get(countEl.id);
-      countEl.textContent = orig !== undefined ? `(${orig})` : `(${totalCount})`;
+      if (totalEl.dataset.bkfOriginalCount === undefined) {
+        totalEl.dataset.bkfOriginalCount = totalEl.textContent;
+      }
+      totalEl.textContent = `${visibleCount}/${totalCount}`;
+    } else if (totalEl.dataset.bkfOriginalCount !== undefined) {
+      totalEl.textContent = totalEl.dataset.bkfOriginalCount;
+      delete totalEl.dataset.bkfOriginalCount;
     }
   });
 }

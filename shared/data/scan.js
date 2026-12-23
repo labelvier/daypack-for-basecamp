@@ -29,9 +29,12 @@ export function isUnassigned(wrapEl) {
 
 /** Returns the abbreviated author name for a card wrap, or null. */
 export function getCardAuthorName(wrapEl) {
-  const authorEl = wrapEl.querySelector('.kanban-card__author');
+  const authorEl = wrapEl.querySelector('.task-details__assignee');
   if (!authorEl) return null;
-  return parseAuthorName(authorEl.textContent);
+  // Drop the <time> child: its text varies ("on Feb 23", "Thu at 13:57", "18 minutes ago").
+  const clone = authorEl.cloneNode(true);
+  clone.querySelectorAll('time').forEach((el) => el.remove());
+  return parseAuthorName(clone.textContent);
 }
 
 /**
@@ -130,15 +133,12 @@ export function scanPersons() {
       assigneeMap.get(id).count++;
     });
 
-    const authorEl = wrap.querySelector('.kanban-card__author');
-    if (authorEl) {
-      const name = parseAuthorName(authorEl.textContent);
-      if (name) {
-        if (!authorMap.has(name)) {
-          authorMap.set(name, { name, count: 0 });
-        }
-        authorMap.get(name).count++;
+    const name = getCardAuthorName(wrap);
+    if (name) {
+      if (!authorMap.has(name)) {
+        authorMap.set(name, { name, count: 0 });
       }
+      authorMap.get(name).count++;
     }
   });
 

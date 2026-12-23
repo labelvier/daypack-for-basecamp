@@ -153,8 +153,8 @@ h1.perma-header__title .bkf-tag-pill {
   vertical-align: middle;
 }
 
-/* ── Hide filtered-out card wraps (the article, not the inner div) ── */
-article.kanban-card__wrap.bkf-hidden {
+/* ── Hide filtered-out card wraps (the wrap, not the inner .kanban-card) ── */
+.kanban-card__wrap.bkf-hidden {
   display: none !important;
 }
 
@@ -174,7 +174,7 @@ header.perma-header {
   position: relative;
 }
 
-/* BC5: filter bar flows as a static flex item inside nav.filter */
+/* BC5: filter bar flows as a static flex item inside the native .filter row */
 .bkf-filter-bar--inline {
   position: static;
   right: auto;

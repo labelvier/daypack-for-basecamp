@@ -7,19 +7,11 @@
 // ──────────────────────────────────────────────
 
 /**
- * Parse "By Name Monday" → "Name".
- * Supports day names, month abbreviations, relative dates.
+ * Parse a card byline without its timestamp: "By Name" → "Name".
  */
 export function parseAuthorName(text) {
-  const trimmed = text.trim();
-  // Match "By Name" followed by a time indicator:
-  // - Day names: Monday, Tuesday, ..., yesterday, today
-  // - Month names: Jan, Feb, ...
-  // - Relative: "at HH:MM", "on ...", digit (date)
-  const match = trimmed.match(
-    /^By\s+(.+?)(?:\s+(?:yesterday|today|on\s|at\s|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|\d))/i
-  );
-  return match ? match[1].trim() : null;
+  const match = text.replace(/\s+/g, ' ').trim().match(/^By (.+)$/i);
+  return match ? match[1] : null;
 }
 
 /**
