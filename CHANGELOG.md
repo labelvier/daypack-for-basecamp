@@ -2,6 +2,13 @@
 
 All notable changes to Daypack by Label Vier are documented here.
 
+## [2.1.2] — 2026-12-23
+
+### Fixed
+- **Board filters work again** — Basecamp changed the HTML of cards on boards, so the extension no longer recognized them. Tags appeared only after 20 seconds and the filter dropdowns stayed empty. Cards, authors and column counts are now read from the new markup.
+- **Filter bar position** — The filter bar now sits in Basecamp's new filter row, next to the "Filter…" field.
+- **Circular extension icons** — Extension icons now have transparent corners.
+
 ## [2.1.0] — 2026-07-08
 
 ### Added
