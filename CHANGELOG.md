@@ -9,6 +9,10 @@ All notable changes to Daypack by Label Vier are documented here.
 - **Filter bar position** — The filter bar now sits in Basecamp's new filter row, next to the "Filter…" field.
 - **Circular extension icons** — Extension icons now have transparent corners.
 
+### Changed
+- **Safari on Intel Macs** — The Safari app is now a universal build for Intel and Apple Silicon.
+- **Safari on older macOS versions** — The Safari app now requires macOS 12.0 or later instead of macOS 26.2.
+
 ## [2.1.0] — 2026-07-08
 
 ### Added
