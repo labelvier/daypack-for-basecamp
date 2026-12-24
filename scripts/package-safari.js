@@ -37,10 +37,10 @@ fs.mkdirSync(outDir, { recursive: true });
 console.log('Running production build…');
 execSync('node scripts/build.js', { cwd: root, stdio: 'inherit' });
 
-// Build Safari .app via xcodebuild
+// Build Safari .app via xcodebuild as a universal binary (Apple Silicon + Intel)
 console.log('Building Safari .app via xcodebuild (Release)…');
 execSync(
-  `xcodebuild -project "${safariProject}" -scheme "Daypack by Label Vier" -configuration Release -derivedDataPath "${derivedDir}" clean build`,
+  `xcodebuild -project "${safariProject}" -scheme "Daypack by Label Vier" -configuration Release -destination "generic/platform=macOS" -derivedDataPath "${derivedDir}" ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO clean build`,
   { cwd: root, stdio: 'inherit' }
 );
 
